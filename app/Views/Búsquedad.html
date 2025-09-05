@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walmart Guatemala</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f4f4f4;
+    }
+    .header-logo {
+      width: 180px;
+    }
+    .search-section {
+      background-color: white;
+      padding: 30px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    .spinner-section {
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    footer {
+      background-color: #007dc6;
+      color: white;
+      padding: 30px 20px;
+    }
+    .footer-logo {
+      width: 300px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Encabezado -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #007dc6;">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="#">
+      <img src="img/Walmart2.png" alt="Walmart Guatemala" class="header-logo">
+    </a>
+    <div class="ms-auto d-flex gap-4">
+      <a class="nav-link text-white" href="#">Buscar</a>
+      <a class="nav-link text-white" href="#">Carrito</a>
+      <a class="nav-link text-white" href="#">Mi Cuenta</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Barra de búsqueda con botón -->
+<div class="container my-4">
+  <div class="search-section">
+    <form class="row g-3">
+      <div class="col-md-8">
+        <input type="text" class="form-control" placeholder="Buscar productos...">
+      </div>
+      <div class="col-md-4 d-grid">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Sección de carga -->
+<div class="container spinner-section">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Cargando...</span>
+  </div>
+</div>
+
+<!-- Pie de página -->
+<footer style="background-color:#007dc6;; color: white; padding: 30px 20px;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; text-align: left; font-size: 0.95em;">
+    
+    <!-- Redes sociales -->
+    <div>
+      <h4>Redes sociales</h4>
+      <p><strong>Instagram:</strong> Walmart.cgt</p>
+      <p><strong>YouTube:</strong> Walmart_centromerica</p>
+      <p><strong>Twitter:</strong> Walmart@gt</p>
+    </div>
+
+    <!-- Contacto -->
+    <div>
+      <h4>Contáctanos</h4>
+      <p><strong>Teléfono:</strong> +502 2344 5586</p>
+      <p><strong>Teléfono:</strong> +502 6677 9844</p>
+      <p><strong>Email:</strong> walmart.cgt@gmail.com</p>
+    </div>
+  </div>
+
+    <!-- Logo centrado -->
+    <div class="text-center mt-4">
+      <img src="img/Walmart2.png" alt="Contacto Walmart Guatemala" width="300" style="border-radius: 8px;">
+      <p class="mt-2 mb-0">&copy; 2025 Walmart Guatemala. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
