@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walmart Guatemala</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body { background: #f8f9fa; }
+    .vh-100-center {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .banner-img {
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .producto-img {
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    footer {
+      background-color: #007dc6;
+      color: white;
+      padding: 30px 20px;
+    }
+    .header-logo { width: 180px; }
+    .search-section {
+      background-color: white;
+      padding: 30px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    .spinner-section {
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .table td, .table th {
+      vertical-align: middle;
+    }
+    .logout-card {
+      max-width: 600px;
+      margin: 60px auto;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .logout-header {
+      background-color: #007dc6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .logout-body {
+      padding: 30px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- =================== LOGIN =================== -->
+<div id="loginPage">
+  <br><br><br>
+  <center><img src="./img/Walmart_logo.png" alt="Walmart_logo" width="550px" height="150px"></center>
+  <main class="vh-100-center">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-9 col-md-7 col-lg-5">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <div class="text-center mb-3">
+                <h1 class="h4 mb-0">Iniciar sesión</h1>
+              </div>
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <label for="email" class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="email" placeholder="tu@ejemplo.com" required>
+                  <div class="invalid-feedback">Ingresa un correo válido.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="password" class="form-label">Contraseña</label>
+                  <div class="input-group has-validation">
+                    <input type="password" class="form-control" id="password" minlength="6" required>
+                    <button type="button" class="btn btn-outline-secondary" id="togglePassword">Mostrar</button>
+                    <div class="invalid-feedback">Mínimo 6 caracteres.</div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Entrar</button>
+              </form>
+              <p class="text-center mt-3 mb-0 small">
+                ¿No tienes cuenta? <a href="#">Regístrate</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- =================== PRINCIPAL =================== -->
+<div id="mainPage" style="display:none;">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+    <a class="navbar-brand" href="#">
+      <img src="img/Walmart2.png" alt="Walmart Guatemala" width="180">
+    </a>
+    <div class="ms-auto d-flex gap-3">
+      <a class="nav-link text-white" href="#" id="goSearch">Buscar</a>
+      <a class="nav-link text-white" href="#" id="goCart">Carrito</a>
+      <a class="nav-link text-white" href="#" id="goAccount">Mi Cuenta</a>
+    </div>
+  </nav>
+  <div class="container text-center my-4">
+    <h2>¡Encuentra todo lo que necesitas para tu hogar aquí!</h2>
+  </div>
+  <div class="container mb-5">
+    <div class="row g-3">
+      <div class="col-md-4"><img src="img/Sabor Mexicano .png" class="w-100 banner-img"></div>
+      <div class="col-md-4"><img src="img/Embutidos.png" class="w-100 banner-img"></div>
+      <div class="col-md-4"><img src="img/rebajas.png" class="w-100 banner-img"></div>
+    </div>
+  </div>
+  <div class="container mb-5">
+    <h3 class="mb-4">Productos Seleccionados</h3>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="col">
+        <div class="card h-100 text-center">
+          <img src="img/Producto1.png" class="card-img-top producto-img">
+          <div class="card-body">
+            <h5 class="card-title">Cereal</h5>
+            <p class="card-text">Descripción de los productos.</p>
+            <p class="text-success fw-bold">Q30.00</p>
+            <button class="btn btn-primary add-to-cart" data-id="1">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 text-center">
+          <img src="img/Producto2.png" class="card-img-top producto-img">
+          <div class="card-body">
+            <h5 class="card-title">Galletas</h5>
+            <p class="card-text">Descripción de los productos.</p>
+            <p class="text-success fw-bold">Q15.00</p>
+            <button class="btn btn-primary add-to-cart" data-id="2">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100 text-center">
+          <img src="img/Producto3.png" class="card-img-top producto-img">
+          <div class="card-body">
+            <h5 class="card-title">Carne molida</h5>
+            <p class="card-text">Descripción de los productos.</p>
+            <p class="text-success fw-bold">Q50.00</p>
+            <button class="btn btn-primary add-to-cart" data-id="3">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; text-align: left; font-size: 0.95em;">
+      <div>
+        <h4>Redes sociales</h4>
+        <p><strong>Instagram:</strong> Walmart.cgt</p>
+        <p><strong>YouTube:</strong> Walmart_centromerica</p>
+        <p><strong>Twitter:</strong> Walmart@gt</p>
+      </div>
+      <div>
+        <h4>Contáctanos</h4>
+        <p><strong>Teléfono:</strong> +502 2344 5586</p>
+        <p><strong>Teléfono:</strong> +502 6677 9844</p>
+        <p><strong>Email:</strong> walmart.cgt@gmail.com</p>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <img src="img/Walmart2.png" width="300" style="border-radius: 8px;">
+      <p class="mt-2 mb-0">&copy; 2025 Walmart Guatemala. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- =================== BUSCAR =================== -->
+<div id="searchPage" style="display:none;">
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #007dc6;">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#">
+        <img src="img/Walmart2.png" alt="Walmart Guatemala" class="header-logo">
+      </a>
+      <div class="ms-auto d-flex gap-4">
+        <a class="nav-link text-white" href="#" id="backHome">Inicio</a>
+        <a class="nav-link text-white" href="#" id="goCartFromSearch">Carrito</a>
+        <a class="nav-link text-white" href="#" id="goAccountFromSearch">Mi Cuenta</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container my-4">
+    <div class="search-section">
+      <form id="searchForm" class="row g-3">
+        <div class="col-md-8">
+          <input type="text" class="form-control" placeholder="Buscar productos...">
+        </div>
+        <div class="col-md-4 d-grid">
+          <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="container mb-5">
+    <div id="searchResults" class="row row-cols-1 row-cols-md-3 g-4"></div>
+  </div>
+  <footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; text-align: left; font-size: 0.95em;">
+      <div>
+        <h4>Redes sociales</h4>
+        <p><strong>Instagram:</strong> Walmart.cgt</p>
+        <p><strong>YouTube:</strong> Walmart_centromerica</p>
+        <p><strong>Twitter:</strong> Walmart@gt</p>
+      </div>
+      <div>
+        <h4>Contáctanos</h4>
+        <p><strong>Teléfono:</strong> +502 2344 5586</p>
+        <p><strong>Teléfono:</strong> +502 6677 9844</p>
+        <p><strong>Email:</strong> walmart.cgt@gmail.com</p>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <img src="img/Walmart2.png" width="300" style="border-radius: 8px;">
+      <p class="mt-2 mb-0">&copy; 2025 Walmart Guatemala. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- =================== CARRITO =================== -->
+<div id="cartPage" style="display:none;">
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #007dc6;">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#">
+        <img src="img/Walmart2.png" alt="Walmart Guatemala" class="header-logo">
+      </a>
+      <div class="ms-auto d-flex gap-4">
+        <a class="nav-link text-white" href="#" id="backHomeFromCart">Inicio</a>
+        <a class="nav-link text-white" href="#" id="goSearchFromCart">Buscar</a>
+        <a class="nav-link text-white" href="#" id="goAccountFromCart">Mi Cuenta</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container my-5">
+    <h3 class="mb-4">Cliente: Nombre_apellido</h3>
+    <div class="row">
+      <div class="col-md-8">
+        <table id="tabla-carrito" class="table table-bordered bg-white">
+          <thead class="table-light">
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Eliminar</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-md-4">
+        <div class="bg-white p-4 rounded shadow-sm">
+          <h5>Resumen</h5>
+          <p><strong>Total:</strong> Q. <span id="subtotal">0</span>.00</p>
+          <p><strong>Delivery:</strong> Q. 10.00</p>
+          <p><strong>Gran Total:</strong> Q. <span id="total">10</span>.00</p>
+          <div class="mb-3">
+            <label for="nit" class="form-label">NIT o CF:</label>
+            <input type="text" id="nit" class="form-control" placeholder="Ejemplo: 1234567 o CF" required>
+          </div>
+          <div class="mb-3">
+            <label for="pago" class="form-label">Método de pago:</label>
+            <select id="pago" class="form-select" required>
+              <option value="">Seleccione...</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Transferencia">Transferencia</option>
+              <option value="Tarjeta">Tarjeta</option>
+            </select>
+          </div>
+          <button id="finalizar" class="btn btn-success w-100 mb-3">Finalizar compra</button>
+          <div class="d-flex justify-content-center gap-3">
+            <img src="img/paypal.png" alt="PayPal" width="39">
+            <img src="img/visa.png" alt="Visa" width="39">
+          </div>
+          <div class="text-center mt-2">
+            <a href="#">Otros métodos de pago</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; text-align: left; font-size: 0.95em;">
+      <div>
+        <h4>Redes sociales</h4>
+        <p><strong>Instagram:</strong> Walmart.cgt</p>
+        <p><strong>YouTube:</strong> Walmart_centromerica</p>
+        <p><strong>Twitter:</strong> Walmart@gt</p>
+      </div>
+      <div>
+        <h4>Contáctanos</h4>
+        <p><strong>Teléfono:</strong> +502 2344 5586</p>
+        <p><strong>Teléfono:</strong> +502 6677 9844</p>
+        <p><strong>Email:</strong> walmart.cgt@gmail.com</p>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <img src="img/Walmart2.png" width="300" style="border-radius: 8px;">
+      <p class="mt-2 mb-0">&copy; 2025 Walmart Guatemala. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- =================== MI CUENTA =================== -->
+<div id="accountPage" style="display:none;">
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #007dc6;">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#">
+        <img src="img/Walmart2.png" alt="Walmart Guatemala" class="header-logo">
+      </a>
+      <div class="ms-auto d-flex gap-4">
+        <a class="nav-link text-white" href="#" id="goSearchFromAccount">Buscar</a>
+        <a class="nav-link text-white" href="#" id="goCartFromAccount">Carrito</a>
+        <a class="nav-link text-white" href="#" id="backHomeFromAccount">Inicio</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container my-5">
+    <h2 class="mb-4 text-center">Tu cuenta</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="mb-3 row">
+          <label class="col-sm-5 col-form-label">Correo electrónico - Privado</label>
+          <div class="col-sm-7">
+            <input type="text" readonly class="form-control" value="Usuario.1@gmail.com">
+          </div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-5 col-form-label">Contraseña</label>
+          <div class="col-sm-7 d-flex align-items-center">
+            <input type="password" readonly class="form-control me-2" value="123456">
+            <a href="#" class="btn btn-link">Modificar</a>
+          </div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-5 col-form-label">Fecha de nacimiento</label>
+          <div class="col-sm-7">
+            <input type="date" class="form-control" value="2000-01-01">
+          </div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-5 col-form-label">Género</label>
+          <div class="col-sm-7">
+            <select class="form-select">
+              <option value="Hombre">Hombre</option>
+              <option value="Mujer">Mujer</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-5 col-form-label">Departamento</label>
+          <div class="col-sm-7">
+            <select class="form-select">
+              <option value="Guatemala">Guatemala</option>
+              <option value="Alta Verapaz">Alta Verapaz</option>
+              <option value="Baja Verapaz">Baja Verapaz</option>
+              <option value="Chimaltenango">Chimaltenango</option>
+              <option value="Chiquimula">Chiquimula</option>
+              <option value="El Progreso">El Progreso</option>
+              <option value="Escuintla">Escuintla</option>
+              <option value="Huehuetenango">Huehuetenango</option>
+              <option value="Izabal">Izabal</option>
+              <option value="Jalapa">Jalapa</option>
+              <option value="Jutiapa">Jutiapa</option>
+              <option value="Petén">Petén</option>
+              <option value="Quetzaltenango">Quetzaltenango</option>
+              <option value="Quiché">Quiché</option>
+              <option value="Retalhuleu">Retalhuleu</option>
+              <option value="Sacatepéquez">Sacatepéquez</option>
+              <option value="San Marcos">San Marcos</option>
+              <option value="Santa Rosa">Santa Rosa</option>
+              <option value="Sololá">Sololá</option>
+              <option value="Suchitepéquez">Suchitepéquez</option>
+              <option value="Totonicapán">Totonicapán</option>
+              <option value="Zacapa">Zacapa</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-5 col-form-label">Idioma</label>
+          <div class="col-sm-7">
+            <select class="form-select" disabled>
+              <option>Español</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center">
+      <button class="btn btn-danger mb-4" id="showLogoutPrompt">Cerrar sesión</button>
+    </div>
+    <div class="logout-card" id="logoutPrompt" style="display:none;">
+      <div class="logout-header">
+        ¿Desea cerrar sesión en nuestra aplicación?
+      </div>
+      <div class="logout-body">
+        <div class="d-flex justify-content-center gap-4">
+          <button class="btn btn-success px-4" id="confirmLogout">Sí</button>
+          <button class="btn btn-danger px-4" id="cancelLogout">No</button>
+        </div>
+        <div class="mt-4">
+          <img src="img/Walmart_logo.png" alt="Walmart Guatemala" width="100">
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; text-align: left; font-size: 0.95em;">
+      <div>
+        <h4>Redes sociales</h4>
+        <p><strong>Instagram:</strong> Walmart.cgt</p>
+        <p><strong>YouTube:</strong> Walmart_centromerica</p>
+        <p><strong>Twitter:</strong> Walmart@gt</p>
+      </div>
+      <div>
+        <h4>Contáctanos</h4>
+        <p><strong>Teléfono:</strong> +502 2344 5586</p>
+        <p><strong>Teléfono:</strong> +502 6677 9844</p>
+        <p><strong>Email:</strong> walmart.cgt@gmail.com</p>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <img src="img/Walmart2.png" width="300" style="border-radius: 8px;">
+      <p class="mt-2 mb-0">&copy; 2025 Walmart Guatemala. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- =================== SCRIPTS =================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  let cart = [];
+  let products = [
+    {id: 1, name: "Cereal", price: 30, img: "img/Producto1.png"},
+    {id: 2, name: "Galletas", price: 15, img: "img/Producto2.png"},
+    {id: 3, name: "Carne molida", price: 50, img: "img/Producto3.png"}
+  ];
+
+  // Validación y login
+  (function () {
+    'use strict';
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      form.classList.add('was-validated');
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      if (email === "Usuario.1@gmail.com" && password === "123456") {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('mainPage').style.display = 'block';
+      } else {
+        alert("Correo o contraseña incorrectos.");
+      }
+    });
+  })();
+
+  // Mostrar/ocultar contraseña
+  const toggleBtn = document.getElementById('togglePassword');
+  const pwdInput = document.getElementById('password');
+  toggleBtn.addEventListener('click', () => {
+    const isPwd = pwdInput.getAttribute('type') === 'password';
+    pwdInput.setAttribute('type', isPwd ? 'text' : 'password');
+    toggleBtn.textContent = isPwd ? 'Ocultar' : 'Mostrar';
+  });
+
+  // Navegación Buscar
+  document.getElementById('goSearch').addEventListener('click', () => {
+    document.getElementById('mainPage').style.display = 'none';
+    document.getElementById('searchPage').style.display = 'block';
+  });
+
+  // Volver al inicio desde Buscar
+  document.getElementById('backHome').addEventListener('click', () => {
+    document.getElementById('searchPage').style.display = 'none';
+    document.getElementById('mainPage').style.display = 'block';
+  });
+
+  // Navegación Carrito
+  document.getElementById('goCart').addEventListener('click', () => {
+    document.getElementById('mainPage').style.display = 'none';
+    document.getElementById('cartPage').style.display = 'block';
+    renderCart();
+  });
+
+  document.getElementById('goCartFromSearch').addEventListener('click', () => {
+    document.getElementById('searchPage').style.display = 'none';
+    document.getElementById('cartPage').style.display = 'block';
+    renderCart();
+  });
+
+  // Volver desde carrito
+  document.getElementById('backHomeFromCart').addEventListener('click', () => {
+    document.getElementById('cartPage').style.display = 'none';
+    document.getElementById('mainPage').style.display = 'block';
+  });
+
+  document.getElementById('goSearchFromCart').addEventListener('click', () => {
+    document.getElementById('cartPage').style.display = 'none';
+    document.getElementById('searchPage').style.display = 'block';
+  });
+
+  // Navegación Mi Cuenta
+  document.getElementById('goAccount').addEventListener('click', () => {
+    document.getElementById('mainPage').style.display = 'none';
+    document.getElementById('accountPage').style.display = 'block';
+  });
+
+  document.getElementById('goAccountFromSearch').addEventListener('click', () => {
+    document.getElementById('searchPage').style.display = 'none';
+    document.getElementById('accountPage').style.display = 'block';
+  });
+
+  document.getElementById('goAccountFromCart').addEventListener('click', () => {
+    document.getElementById('cartPage').style.display = 'none';
+    document.getElementById('accountPage').style.display = 'block';
+  });
+
+  document.getElementById('backHomeFromAccount').addEventListener('click', () => {
+    document.getElementById('accountPage').style.display = 'none';
+    document.getElementById('mainPage').style.display = 'block';
+  });
+
+  document.getElementById('goSearchFromAccount').addEventListener('click', () => {
+    document.getElementById('accountPage').style.display = 'none';
+    document.getElementById('searchPage').style.display = 'block';
+  });
+
+  document.getElementById('goCartFromAccount').addEventListener('click', () => {
+    document.getElementById('accountPage').style.display = 'none';
+    document.getElementById('cartPage').style.display = 'block';
+    renderCart();
+  });
+
+  // Funcionalidad de cerrar sesión
+  document.getElementById('showLogoutPrompt').addEventListener('click', () => {
+    document.getElementById('logoutPrompt').style.display = 'block';
+  });
+
+  document.getElementById('confirmLogout').addEventListener('click', () => {
+    document.getElementById('accountPage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'block';
+    document.getElementById('logoutPrompt').style.display = 'none';
+    document.getElementById('loginForm').reset();
+    document.getElementById('loginForm').classList.remove('was-validated');
+  });
+
+  document.getElementById('cancelLogout').addEventListener('click', () => {
+    document.getElementById('logoutPrompt').style.display = 'none';
+  });
+
+  // Funcionalidad de búsqueda
+  const searchForm = document.getElementById('searchForm');
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const query = searchForm.querySelector('input').value.toLowerCase();
+    const results = products.filter(p => p.name.toLowerCase().includes(query));
+    let html = '';
+    results.forEach(p => {
+      html += `
+        <div class="col">
+          <div class="card h-100 text-center">
+            <img src="${p.img}" class="card-img-top producto-img">
+            <div class="card-body">
+              <h5 class="card-title">${p.name}</h5>
+              <p class="card-text">Descripción de los productos.</p>
+              <p class="text-success fw-bold">Q${p.price}.00</p>
+              <button class="btn btn-primary add-to-cart" data-id="${p.id}">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    document.getElementById('searchResults').innerHTML = html;
+  });
+
+  // Añadir al carrito y eventos delegados
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('add-to-cart')) {
+      const id = parseInt(e.target.dataset.id);
+      const prod = products.find(p => p.id === id);
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty++;
+      } else {
+        cart.push({id: prod.id, name: prod.name, price: prod.price, qty: 1});
+      }
+      alert(`${prod.name} agregado al carrito.`);
+    }
+
+    if (e.target.classList.contains('plus')) {
+      const id = parseInt(e.target.dataset.id);
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      renderCart();
+    }
+
+    if (e.target.classList.contains('minus')) {
+      const id = parseInt(e.target.dataset.id);
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty--;
+        if (item.qty <= 0) {
+          cart = cart.filter(i => i.id !== id);
+        }
+      }
+      renderCart();
+    }
+
+    if (e.target.classList.contains('eliminar')) {
+      const id = parseInt(e.target.dataset.id);
+      cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+  });
+
+  // Renderizar carrito
+  function renderCart() {
+    const tbody = document.querySelector('#tabla-carrito tbody');
+    tbody.innerHTML = '';
+    cart.forEach(item => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+        <td>
+          <button class="btn btn-sm btn-secondary minus" data-id="${item.id}">-</button>
+          ${item.qty}
+          <button class="btn btn-sm btn-secondary plus" data-id="${item.id}">+</button>
+        </td>
+        <td><button class="btn btn-sm btn-danger eliminar" data-id="${item.id}">🗑️</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+    actualizarTotales();
+  }
+
+  // Actualizar totales
+  function actualizarTotales() {
+    let subtotal = 0;
+    cart.forEach(item => {
+      subtotal += item.price * item.qty;
+    });
+    document.getElementById('subtotal').textContent = subtotal;
+    document.getElementById('total').textContent = subtotal + 10;
+  }
+
+  // Finalizar compra y generar PDF
+  document.getElementById('finalizar').addEventListener('click', function() {
+    if (cart.length === 0) {
+      alert('El carrito está vacío. Agrega productos para continuar.');
+      return;
+    }
+
+    let nit = document.getElementById('nit').value.trim();
+    let pago = document.getElementById('pago').value;
+
+    if (!nit) {
+      alert('Debe ingresar su NIT o CF.');
+      return;
+    }
+    if (!pago) {
+      alert('Debe seleccionar un método de pago.');
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFontSize(16);
+    doc.text('Factura - Walmart Guatemala', 20, 20);
+    doc.setFontSize(12);
+    doc.text('Cliente: Nombre_apellido', 20, 40);
+    doc.text('NIT: ' + nit, 20, 50);
+    doc.text('Método de pago: ' + pago, 20, 60);
+    doc.text('Detalle de compra:', 20, 80);
+
+    let y = 90;
+    let subtotal = 0;
+    cart.forEach(item => {
+      let total = item.price * item.qty;
+      doc.text(`${item.name} x ${item.qty} ....... Q.${total.toFixed(2)}`, 20, y);
+      y += 10;
+      subtotal += total;
+    });
+
+    doc.text('Delivery ........... Q.10.00', 20, y + 10);
+    doc.setFontSize(14);
+    doc.text('TOTAL: Q.' + (subtotal + 10).toFixed(2), 20, y + 30);
+    doc.setFontSize(12);
+    doc.text('¡Gracias por su compra en Walmart Guatemala!', 20, y + 50);
+    doc.save('Factura_Walmart.pdf');
+
+    // Reiniciar carrito
+    cart = [];
+    renderCart();
+  });
+</script>
+</body>
+</html>
