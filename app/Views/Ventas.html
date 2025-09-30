@@ -37,7 +37,7 @@
   </style>
 </head>
 <body>
- 
+
 <!-- Encabezado -->
 <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #007dc6;">
   <div class="container-fluid px-4">
@@ -56,21 +56,54 @@
   </div>
 </nav>
 
-<!Información de ventas>
 <!-- Información de ventas -->
 <main class="py-5">
-  <div class="container d-flex justify-content-center">
-    <div class="base-box text-center p-5 bg-white rounded shadow" style="max-width: 500px;">
-      <h1 class="text-primary mb-4">Lista de ventas</h1>
-      <div class="base-datos border border-primary border-2 p-5 rounded bg-light fw-bold">
-        BASE DE DATOS
-      </div>
-    </div>
+  <div class="contenedor">
+    <h1>Lista de ventas</h1>
+    <form method="GET" action="<?= base_url('ventas') ?>" class="mb-4 d-flex justify-content-end">
+  <input type="text" name="buscar" class="form-control me-2" placeholder="Buscar venta..." style="max-width: 300px;">
+  <button type="submit" class="btn btn-primary">Buscar</button>
+</form>
+
+
+
+    <table class="table table-bordered table-hover mt-4">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>User_id</th>
+          <th>Costumer_id</th>
+          <th>Sale_date</th>
+          <th>Price</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach($datosBD as $registro): ?>
+        <tr>
+          <td><?= $registro['id'] ?></td>
+          <td><?= $registro['user_id'] ?></td>
+          <td><?= $registro['customer_id'] ?></td>
+          <td><?= $registro['sale_date'] ?></td>
+          <td><?= number_format($registro['price'], 2) ?></td>
+          <td class="text-center">
+          <div class="d-flex justify-content-center gap-2">
+            <a href="<?= base_url('ventas/editar/'.$registro['id']) ?>" class="btn btn-sm btn-primary">Editar</a>
+
+            <form action="<?= base_url('ventas/eliminar/'.$registro['id']) ?>" method="POST" onsubmit="return confirm('¿Eliminar esta venta?')" style="display:inline;">
+              <?= csrf_field() ?>
+              <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+            </form>
+
+            <a href="<?= base_url('ventas/editar/'.$registro['id']) ?>" class="btn btn-sm btn-success">Actualizar</a>
+          </div>
+        </td>
+        </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
   </div>
 </main>
-<br>
-<br>
-<br>
 
 
 

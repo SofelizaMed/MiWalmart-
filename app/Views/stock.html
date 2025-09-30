@@ -1,4 +1,3 @@
-<!Encabezado>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,73 +8,17 @@
   <style>
     body {
       background-color: #f4f4f4;
-    }
-    .header-logo {
-      width: 180px;
-    }
-    .search-section {
-      background-color: white;
-      padding: 30px 20px;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.05);
-    }
-    .spinner-section {
-      height: 150px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    footer {
-      background-color: #007dc6;
-      color: white;
-      padding: 30px 20px;
-    }
-    .footer-logo {
-      width: 300px;
-      border-radius: 8px;
-    }
-  </style>
-</head>
-<body>
- 
-<!-- Encabezado -->
-<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #007dc6;">
-  <div class="container-fluid px-4">
-    <a class="navbar-brand" href="#">
-      <img src="img/logo.png" alt="logo" class="header-logo">
-    </a>
-    <!Pestañas>
-    <div class="ms-auto d-flex gap-4">
-      <a class="nav-link text-white" href="#">Nuevo producto</a>
-      <a class="nav-link text-white" href="#">Ventas</a>
-      <a class="nav-link text-white" href="#">Nueva categoría</a>
-      <a class="nav-link text-white" href="#">Usuarios</a>
-      <a class="nav-link text-white" href="#">Stock</a>
-      <a class="nav-link text-white" href="#">Mi cuenta</a>
-    </div>
-  </div>
-</nav>
-<br>
-<br>
-
-<!Stock>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>Usuarios</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-color: #f4f4f4;
       font-family: Arial, sans-serif;
       margin: 0;
       padding: 40px 20px;
     }
 
+    .header-logo {
+      width: 180px;
+    }
+
     .contenedor {
-      max-width: 600px;
+      max-width: 1000px;
       margin: auto;
       background-color: #ffffff;
       padding: 40px;
@@ -90,66 +33,102 @@
       margin-bottom: 30px;
     }
 
-    .base-datos {
-      border: 2px dashed #0072dc;
-      background-color: #e6f2ff;
-      padding: 30px;
-      border-radius: 8px;
-      font-size: 20px;
-      font-weight: bold;
-      color: #333;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
     .btn-editar {
       background-color: #0072dc;
       color: white;
       border: none;
-      padding: 8px 16px;
+      padding: 6px 12px;
       border-radius: 5px;
-      margin-right: 10px;
+      margin-right: 5px;
     }
 
     .btn-eliminar {
       background-color: #dc3545;
       color: white;
       border: none;
-      padding: 8px 16px;
+      padding: 6px 12px;
       border-radius: 5px;
     }
 
-    .btn-agregar {
-      background-color: #0072dc;
+    .btn-actualizar {
+      background-color: #28a745;
       color: white;
       border: none;
-      padding: 10px 20px;
+      padding: 6px 12px;
       border-radius: 5px;
-      margin-top: 30px;
-      float: right;
+      margin-left: 5px;
+    }
+
+    footer {
+      background-color: #007dc6;
+      color: white;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-logo {
+      width: 300px;
+      border-radius: 8px;
     }
   </style>
 </head>
 <body>
 
-  <div class="contenedor">
-    <h1>Usuarios</h1>
-
-    <!-- Sección de base de datos -->
-    <div class="base-datos">BASE DE DATOS</div>
-    <div class="text-center mb-4">
-      
+<!-- Encabezado -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #007dc6;">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="#">
+      <img src="img/logo.png" alt="logo" class="header-logo">
+    </a>
+    <div class="ms-auto d-flex gap-4">
+      <a class="nav-link text-white" href="#">Nuevo producto</a>
+      <a class="nav-link text-white" href="#">Ventas</a>
+      <a class="nav-link text-white" href="#">Nueva categoría</a>
+      <a class="nav-link text-white" href="#">Usuarios</a>
+      <a class="nav-link text-white" href="#">Stock</a>
+      <a class="nav-link text-white" href="#">Mi cuenta</a>
     </div>
-
-    
   </div>
+</nav>
 
-</body>
-</html>
-<br>
-<br>
-<br>
-<br>
+<!-- Contenido principal -->
+<div class="contenedor mt-5">
+  <h1>Movimientos de Stock</h1>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Producto_id</th>
+        <th>Movement_date</th>
+        <th>qty_change</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php foreach($datosBD as $registro): ?>
+      <tr>
+        <td><?= $registro['id'] ?></td>
+        <td><?= $registro['producto_id'] ?></td>
+        <td><?= $registro['movement_date'] ?></td>
+        <td><?= $registro['qty_change'] ?></td>
+        <td class="text-center">
+          <a href="<?= base_url('movimientos/editar/'.$registro['id']) ?>" class="btn-editar">Editar</a>
+
+          <form action="<?= base_url('movimientos/eliminar/'.$registro['id']) ?>" method="POST" style="display:inline;">
+            <?= csrf_field() ?>
+            <button type="submit" class="btn-eliminar" onclick="return confirm('¿Eliminar este movimiento?')">Eliminar</button>
+          </form>
+
+          <a href="<?= base_url('movimientos/editar/'.$registro['id']) ?>" class="btn-actualizar">Actualizar</a>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+</div>
+
+
 
 <!Pie de página>
 <footer style="background-color:#007dc6;; color: white; padding: 30px 20px;">

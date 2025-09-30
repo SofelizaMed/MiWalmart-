@@ -1,0 +1,24 @@
+CRITICAL - 2025-09-25 05:44:23 --> ParseError: syntax error, unexpected end of file
+[Method: GET, Route: ver_stock]
+in APPPATH\Views\Stock.php on line 33.
+ 1 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('stock', [], true)
+ 3 APPPATH\Controllers\ControladorStock.php(12): view('stock', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ControladorStock->verStock()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ControladorStock))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-09-25 05:44:40 --> ParseError: syntax error, unexpected end of file
+[Method: GET, Route: ver_stock]
+in APPPATH\Views\Stock.php on line 33.
+ 1 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('stock', [], true)
+ 3 APPPATH\Controllers\ControladorStock.php(12): view('stock', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ControladorStock->verStock()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ControladorStock))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
